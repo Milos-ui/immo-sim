@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "immo-sim"
+version = "1.0.0"
+description = "Monte Carlo simulator for a rental apartment held for 10 years (illustrative assumptions, not financial advice)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Milos Tomi" }]
+dependencies = []
+
+[project.optional-dependencies]
+chart = ["matplotlib>=3.7"]
+dev = ["pytest>=8", "matplotlib>=3.7"]
+
+[project.scripts]
+immo-sim = "immo_sim.simulate:main"
+
+[tool.setuptools.packages.find]
+include = ["immo_sim*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
